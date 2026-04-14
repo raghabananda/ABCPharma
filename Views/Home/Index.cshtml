@@ -1,0 +1,57 @@
+﻿@model IEnumerable<PhramaMedicine>;
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">ABC Pharma</h1>
+    <table id="medicineTable" class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Medicine Name</th>
+                @* <th>Notes</th> *@
+                <th>Expiry Date</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Brand</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var medicine in Model)
+            {
+                var color = medicine.ExpiryDate < DateTime.Now.AddDays(30) ? "red" : "light-dark";
+                if (medicine.Quantity < 10)
+                {
+                    color = "yellow";
+                }
+                <tr style="background-color:@color">
+                    <td>@medicine.MedicineName</td>
+                    @*  <td>@medicine.Notes</td> *@
+
+                    <td>@medicine.ExpiryDate.ToShortDateString()</td>
+                    <td>@medicine.Quantity</td>
+                    <td>$@medicine.Price</td>
+                    <td>@medicine.Brand</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#medicineTable').DataTable({
+                pageLength: 5,
+                lengthMenu: [5, 10, 25, 50],
+                ordering: true,
+                searching: true,
+                search: {
+                     smart: true,     
+                     regex: false,    
+                     caseInsensitive: true
+                    }
+            });
+        });
+    </script>
+}
